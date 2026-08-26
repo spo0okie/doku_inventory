@@ -18,6 +18,7 @@ class inventoryInterface
 	public $prefix;
 	private $response;
 	private $page;
+	private $lastUrl; //последний запрошенный URL - для текста ошибки в parsePage
 
 	function __construct($api,$user,$pass,$cache)
 	{
@@ -54,6 +55,7 @@ class inventoryInterface
      */
 	private function fetchPage ($url,$load_ttip=true)
 	{
+		$this->lastUrl=$url;
 		$page=$this->curlGet($url);
 		$origin=$this->origin;
 		$prefix=$this->prefix;
@@ -73,8 +75,10 @@ class inventoryInterface
 					}
 					return 'qtip_ajxhrf="/lib/exe/ajax.php?call=inventory&action=ttip&data='.urlencode($ttipUrl).'"';
 				},$page);
+			} else {
+				//без прокси тултипы грузим напрямую с хоста инвентори
+				$page=preg_replace('/qtip_ajxhrf="\/(?!\/)/','qtip_ajxhrf="'.$origin.'/',$page);
 			}
-			$page=preg_replace('/qtip_ajxhrf="\/(?!\/)/','qtip_ajxhrf="'.$origin.'/',$page);
 			return $page;
 		}
 		return null;
@@ -88,7 +92,8 @@ class inventoryInterface
 	public function parsePage ($page,$name_replacement=null,$not_found_text=null)
 	{
 		if (is_null($page)) return is_null($not_found_text)?
-			'ОШИБКА: объект не найден в инвентаризации: '.$this->response['http_code']:
+			//в тултипе показываем URL который вернул ошибку
+			'<span qtip_ttip="'.htmlspecialchars($this->lastUrl,ENT_QUOTES).'">ОШИБКА: объект не найден в инвентаризации: '.$this->response['http_code'].'</span>':
 			$not_found_text; //.$this->response['response_code'].$this->page;
 		if (!empty($name_replacement)) {
 			$page=preg_replace('/<span class=[\'"]item-name[\'"]>(?:(?!<\/span>).)*<\/span>/',$name_replacement,$page,1);
