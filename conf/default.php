@@ -5,5 +5,6 @@
  * @author Alexander Reviakin <reviakin@gmail.com>
  */
 
-$conf['inventory_url']    = 'https://inventory.domain.local/web';
+//для старого ARMS - с префиксом /web (https://inventory.domain.local/web)
+$conf['inventory_url']    = 'https://inventory.domain.local';
 

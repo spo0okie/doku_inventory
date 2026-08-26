@@ -14,6 +14,8 @@ class inventoryInterface
 	public $user;
 	public $pass;
 	public $cache;
+	public $origin;
+	public $prefix;
 	private $response;
 	private $page;
 
@@ -23,6 +25,11 @@ class inventoryInterface
 		$this->user=$user;
 		$this->pass=$pass;
 		$this->cache=$cache;
+		//origin и префикс пути из inventory_url: у старого ARMS api вида https://host/web
+		//(префикс /web), у нового - просто https://host (префикс пустой)
+		$p=parse_url($api);
+		$this->origin=(isset($p['scheme'])?$p['scheme'].'://':'').(isset($p['host'])?$p['host']:'').(isset($p['port'])?':'.$p['port']:'');
+		$this->prefix=isset($p['path'])?rtrim($p['path'],'/'):'';
 	}
 
     public function curlGet($url)
@@ -38,7 +45,9 @@ class inventoryInterface
     }
     /**
      * Загрузить страницу
-     * Подменяет ссылки инвентори на саму себя внутри станицы на внешние
+     * Подменяет ссылки инвентори на саму себя внутри станицы на внешние.
+     * Корневые ссылки переписываются на origin инвентори, поэтому работает
+     * и со старым ARMS (пути с префиксом /web в inventory_url) и с новым (без префикса)
      * @param $url
      * @param $load_ttip
      * @return array|bool|string|string[]|null
@@ -46,22 +55,26 @@ class inventoryInterface
 	private function fetchPage ($url,$load_ttip=true)
 	{
 		$page=$this->curlGet($url);
-        $api=$this->api;
+		$origin=$this->origin;
+		$prefix=$this->prefix;
 		// Check if any error occurred
 		$this->page=$page;
 		if (isset($this->response['http_code'])&&($this->response['http_code']==200)) {
-			$page=str_replace('href="/web','href="'.$api,$page);
-			$page=str_replace('src="/web','src="'.$api,$page);
+			//(?!\/) - не трогаем протокол-относительные ссылки вида //host
+			$page=preg_replace('/(href|src)="\/(?!\/)/','$1="'.$origin.'/',$page);
 			if ($load_ttip) {
-				$matches=[];
-				while (preg_match('/qtip_ajxhrf="\/web([^"]+)"/',$page,$matches)) {
+				//тултипы заворачиваем в собственный AJAX-прокси;
+				//data оставляем относительным к inventory_url (у старого ARMS срезаем префикс /web),
+				//т.к. fetchTtip добавляет его к api
+				$page=preg_replace_callback('/qtip_ajxhrf="(\/(?!\/)[^"]*)"/',function($matches) use ($prefix) {
 					$ttipUrl=$matches[1];
-					$ttipReplace='qtip_ajxhrf="/lib/exe/ajax.php?call=inventory&action=ttip&data='.urlencode($ttipUrl).'"';
-					//$ttipContent=$this->fetchPage($api.$ttipUrl,false);
-					$page=str_replace($matches[0],$ttipReplace,$page);
-				}
+					if ($prefix!=='' && strpos($ttipUrl,$prefix)===0) {
+						$ttipUrl=substr($ttipUrl,strlen($prefix));
+					}
+					return 'qtip_ajxhrf="/lib/exe/ajax.php?call=inventory&action=ttip&data='.urlencode($ttipUrl).'"';
+				},$page);
 			}
-			$page=str_replace('qtip_ajxhrf="/web','qtip_ajxhrf="'.$api,$page);
+			$page=preg_replace('/qtip_ajxhrf="\/(?!\/)/','qtip_ajxhrf="'.$origin.'/',$page);
 			return $page;
 		}
 		return null;
