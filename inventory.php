@@ -33,11 +33,13 @@ class inventoryInterface
 		$this->prefix=isset($p['path'])?rtrim($p['path'],'/'):'';
 	}
 
-    public function curlGet($url)
+    /** Запрашивает ресурс с учётными данными ARMS. Тайм-аут задаёт вызывающий код. */
+    public function curlGet($url, $timeout = 0)
     {
         $ch=curl_init($url);
         curl_setopt($ch, CURLOPT_USERPWD, $this->user . ":" . $this->pass);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
         $body=@curl_exec($ch);
         // При сетевой ошибке не оставляем HTTP-статус предыдущего объекта схемы.
         $this->response=curl_getinfo($ch);
@@ -82,6 +84,16 @@ class inventoryInterface
 		}
 		return null;
 	}
+
+    /** Загружает таблицу стилей только с фиксированного маршрута настроенной ARMS. */
+    public function fetchTooltipCss()
+    {
+        $css = $this->curlGet(rtrim($this->api, '/') . '/wiki/tooltip-css', 5);
+        // Старая установка или форма входа могут вернуть HTML даже со статусом 200.
+        $type = explode(';', $this->response['content_type'] ?? '')[0];
+        return is_string($css) && $css !== '' && $this->response['http_code'] === 200
+            && strtolower(trim($type)) === 'text/css' ? $css : null;
+    }
 
 	public function fetchTtip($ttipUrl) {
 	    return $this->fetchPage($this->api.$ttipUrl);

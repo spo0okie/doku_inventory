@@ -2,8 +2,7 @@
 # Пересборка ассетов плагина из соседнего репозитория ARMS.
 # Использование: ./sync_assets.sh [путь_к_arms]   (по умолчанию ../arms)
 #
-# style.css ГЕНЕРИРУЕТСЯ: файлы ARMS + style.local.css (локальные правила
-# и переопределения — редактировать надо его, не style.css).
+# Резервный CSS для старых ARMS и браузеров. Основной CSS приходит по /wiki/tooltip-css.
 # JS копируется как есть: tooltipster.bundle.js в ARMS содержит LOCAL PATCH
 # (realSize/anti-sausage/skipReposition) — без него qtip_ajax.js не работает.
 set -e
@@ -43,10 +42,10 @@ card_rules() {
 }
 
 # Если в новой версии ARMS файл или селектор исчез, сохраняем рабочий комплект CSS.
-css_tmp=$(mktemp ./style.css.XXXXXX)
+css_tmp=$(mktemp ./tooltip-fallback.css.XXXXXX)
 trap 'rm -f "$css_tmp"' EXIT
 {
-	echo "/* style.css СГЕНЕРИРОВАН sync_assets.sh — руками не редактировать!"
+	echo "/* tooltip-fallback.css СГЕНЕРИРОВАН sync_assets.sh — руками не редактировать!"
 	echo "   Локальные правки — в style.local.css, остальное — в репозитории ARMS. */"
 	card_rules web/css/custom.css .d-flex .flex-row .flex-column .flex-wrap .gap-2 \
 		.m-0 .mb-0 .mb-1 .mb-2 .mb-3 .mb-4 .me-1 .me-2 .me-3 .me-5 .mt-2 .mt-3 .mx-1 .my-2 \
@@ -77,7 +76,7 @@ trap 'rm -f "$css_tmp"' EXIT
 	cat style.local.css
 } > "$css_tmp"
 chmod 644 "$css_tmp"
-mv "$css_tmp" style.css
+mv "$css_tmp" tooltip-fallback.css
 
 # Суффикс .min.js — намеренно: js.php DokuWiki прогоняет плагинные скрипты
 # через свой компрессор, КРОМЕ *.min.js. Его минификатор может поломать
@@ -88,4 +87,4 @@ banner='/* Файл НЕ минифицирован: суффикс .min.js от
 cp "$ARMS/web/tooltipster/js/qtip_ajax.js"          qtip_ajax.js
 cp "$ARMS/components/assets/ExpandableCardWidgetAsset/js/switch.js" switch.js
 
-echo "OK: style.css собран, js скопирован из $ARMS"
+echo "OK: резервный CSS собран, JS скопирован из $ARMS"

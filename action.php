@@ -22,9 +22,23 @@ class action_plugin_inventory extends DokuWiki_Action_Plugin
     public function register(Doku_Event_Handler $controller)
     {
         $controller->register_hook('AJAX_CALL_UNKNOWN', 'BEFORE', $this, 'hook');
+        $controller->register_hook('TPL_METAHEADER_OUTPUT', 'BEFORE', $this, 'addTooltipStyles');
         $controller->register_hook('PARSER_HANDLER_DONE', 'AFTER', $this, 'handleMermaid');
         $controller->register_hook('COMMON_WIKIPAGE_SAVE', 'AFTER', $this, 'sendInvalidate');
         $controller->register_hook('COMMON_WIKIPAGE_DELETE', 'AFTER', $this, 'sendInvalidate');
+    }
+
+    /** Подключает резервную таблицу сразу и передаёт JS адрес стилей этой инвентаризации. */
+    public function addTooltipStyles(Doku_Event $event)
+    {
+        $source = (string) $this->getConf('inventory_url');
+        $event->data['link'][] = [
+            'rel' => 'stylesheet',
+            'id' => 'inventory-tooltip-fallback',
+            'href' => DOKU_BASE . 'lib/plugins/inventory/tooltip-fallback.css?v=' . filemtime(__DIR__ . '/tooltip-fallback.css'),
+            // Смена подключения должна обойти браузерный кэш предыдущей ARMS.
+            'data-stylesheet' => DOKU_BASE . 'lib/exe/ajax.php?call=inventory&action=tooltip-css&v=' . sha1($source),
+        ];
     }
 
     /** Передаёт inventory тело диаграммы до того, как Mermaid разберёт {{…}} как медиафайл. */
@@ -66,6 +80,28 @@ class action_plugin_inventory extends DokuWiki_Action_Plugin
         $info='temporary';
 
         switch ($action) {
+            case 'tooltip-css':
+                // Пока ARMS отвечает, остальные AJAX-запросы страницы могут использовать сессию.
+                session_write_close();
+                $css = plugin_load('syntax', 'inventory')->inventoryClient()->fetchTooltipCss();
+                header('Content-Type: text/css; charset=UTF-8');
+                header('X-Content-Type-Options: nosniff');
+                if ($css === null) {
+                    // При ошибке загрузки браузер продолжает использовать резервный файл.
+                    header('Cache-Control: private, max-age=60');
+                    http_response_code(503);
+                    return;
+                }
+                header('Cache-Control: private, max-age=300');
+                $etag = '"' . hash('sha256', $css) . '"';
+                header('ETag: ' . $etag);
+                if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
+                    http_response_code(304);
+                    return;
+                }
+                echo $css;
+                return;
+
             // Просмотрщик draw.io получает только имя, адрес карточки и параметры подсказки.
             case 'diagram-item':
                 require_once __DIR__.'/diagram.php';
