@@ -1,6 +1,122 @@
 /* style.css СГЕНЕРИРОВАН sync_assets.sh — руками не редактировать!
    Локальные правки — в style.local.css, остальное — в репозитории ARMS. */
 
+/* ==================== arms:web/css/custom.css (.ttip-card) ==================== */
+.ttip-card .d-flex {
+  display: flex !important;
+}
+.ttip-card .flex-row {
+  flex-direction: row !important;
+}
+.ttip-card .flex-column {
+  flex-direction: column !important;
+}
+.ttip-card .flex-wrap {
+  flex-wrap: wrap !important;
+}
+.ttip-card .m-0 {
+  margin: 0 !important;
+}
+.ttip-card .mx-1 {
+  margin-right: 0.25rem !important;
+  margin-left: 0.25rem !important;
+}
+.ttip-card .my-2 {
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.5rem !important;
+}
+.ttip-card .mt-2 {
+  margin-top: 0.5rem !important;
+}
+.ttip-card .mt-3 {
+  margin-top: 1rem !important;
+}
+.ttip-card .me-1 {
+  margin-right: 0.25rem !important;
+}
+.ttip-card .me-2 {
+  margin-right: 0.5rem !important;
+}
+.ttip-card .me-3 {
+  margin-right: 1rem !important;
+}
+.ttip-card .me-5 {
+  margin-right: 3rem !important;
+}
+.ttip-card .mb-0 {
+  margin-bottom: 0 !important;
+}
+.ttip-card .mb-1 {
+  margin-bottom: 0.25rem !important;
+}
+.ttip-card .mb-2 {
+  margin-bottom: 0.5rem !important;
+}
+.ttip-card .mb-3 {
+  margin-bottom: 1rem !important;
+}
+.ttip-card .mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+.ttip-card .p-0 {
+  padding: 0 !important;
+}
+.ttip-card .p-1 {
+  padding: 0.25rem !important;
+}
+.ttip-card .p-2 {
+  padding: 0.5rem !important;
+}
+.ttip-card .px-2 {
+  padding-right: 0.5rem !important;
+  padding-left: 0.5rem !important;
+}
+.ttip-card .py-2 {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+.ttip-card .pt-2 {
+  padding-top: 0.5rem !important;
+}
+.ttip-card .pe-0 {
+  padding-right: 0 !important;
+}
+.ttip-card .pe-1 {
+  padding-right: 0.25rem !important;
+}
+.ttip-card .pe-3 {
+  padding-right: 1rem !important;
+}
+.ttip-card .pe-4 {
+  padding-right: 1.5rem !important;
+}
+.ttip-card .pe-5 {
+  padding-right: 3rem !important;
+}
+.ttip-card .pb-0 {
+  padding-bottom: 0 !important;
+}
+.ttip-card .pb-3 {
+  padding-bottom: 1rem !important;
+}
+.ttip-card .ps-3 {
+  padding-left: 1rem !important;
+}
+.ttip-card .gap-2 {
+  gap: 0.5rem !important;
+}
+
+/* ==================== arms:web/css/arms.css (.ttip-card) ==================== */
+.ttip-card span.unit-status {float: right; width: 30%; text-align: center; border-radius: 0}
+.ttip-card span.mac_address {
+    font-family: monospace;
+}
+
+/* ==================== arms:web/css/bootstrap.css (.ttip-card) ==================== */
+.ttip-card .text-monospace {
+    font-family: SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+}
+
 /* ==================== arms:web/tooltipster/css/tooltipster.bundle.min.css ==================== */
 .tooltipster-fall,.tooltipster-grow.tooltipster-show{-webkit-transition-timing-function:cubic-bezier(.175,.885,.32,1);-moz-transition-timing-function:cubic-bezier(.175,.885,.32,1.15);-ms-transition-timing-function:cubic-bezier(.175,.885,.32,1.15);-o-transition-timing-function:cubic-bezier(.175,.885,.32,1.15)}.tooltipster-base{display:flex;pointer-events:none;position:absolute}.tooltipster-box{flex:1 1 auto}.tooltipster-content{box-sizing:border-box;max-height:100%;max-width:100%;overflow:auto}.tooltipster-ruler{bottom:0;left:0;overflow:hidden;position:fixed;right:0;top:0;visibility:hidden}.tooltipster-fade{opacity:0;-webkit-transition-property:opacity;-moz-transition-property:opacity;-o-transition-property:opacity;-ms-transition-property:opacity;transition-property:opacity}.tooltipster-fade.tooltipster-show{opacity:1}.tooltipster-grow{-webkit-transform:scale(0,0);-moz-transform:scale(0,0);-o-transform:scale(0,0);-ms-transform:scale(0,0);transform:scale(0,0);-webkit-transition-property:-webkit-transform;-moz-transition-property:-moz-transform;-o-transition-property:-o-transform;-ms-transition-property:-ms-transform;transition-property:transform;-webkit-backface-visibility:hidden}.tooltipster-grow.tooltipster-show{-webkit-transform:scale(1,1);-moz-transform:scale(1,1);-o-transform:scale(1,1);-ms-transform:scale(1,1);transform:scale(1,1);-webkit-transition-timing-function:cubic-bezier(.175,.885,.32,1.15);transition-timing-function:cubic-bezier(.175,.885,.32,1.15)}.tooltipster-swing{opacity:0;-webkit-transform:rotateZ(4deg);-moz-transform:rotateZ(4deg);-o-transform:rotateZ(4deg);-ms-transform:rotateZ(4deg);transform:rotateZ(4deg);-webkit-transition-property:-webkit-transform,opacity;-moz-transition-property:-moz-transform;-o-transition-property:-o-transform;-ms-transition-property:-ms-transform;transition-property:transform}.tooltipster-swing.tooltipster-show{opacity:1;-webkit-transform:rotateZ(0);-moz-transform:rotateZ(0);-o-transform:rotateZ(0);-ms-transform:rotateZ(0);transform:rotateZ(0);-webkit-transition-timing-function:cubic-bezier(.23,.635,.495,1);-webkit-transition-timing-function:cubic-bezier(.23,.635,.495,2.4);-moz-transition-timing-function:cubic-bezier(.23,.635,.495,2.4);-ms-transition-timing-function:cubic-bezier(.23,.635,.495,2.4);-o-transition-timing-function:cubic-bezier(.23,.635,.495,2.4);transition-timing-function:cubic-bezier(.23,.635,.495,2.4)}.tooltipster-fall{-webkit-transition-property:top;-moz-transition-property:top;-o-transition-property:top;-ms-transition-property:top;transition-property:top;-webkit-transition-timing-function:cubic-bezier(.175,.885,.32,1.15);transition-timing-function:cubic-bezier(.175,.885,.32,1.15)}.tooltipster-fall.tooltipster-initial{top:0!important}.tooltipster-fall.tooltipster-dying{-webkit-transition-property:all;-moz-transition-property:all;-o-transition-property:all;-ms-transition-property:all;transition-property:all;top:0!important;opacity:0}.tooltipster-slide{-webkit-transition-property:left;-moz-transition-property:left;-o-transition-property:left;-ms-transition-property:left;transition-property:left;-webkit-transition-timing-function:cubic-bezier(.175,.885,.32,1);-webkit-transition-timing-function:cubic-bezier(.175,.885,.32,1.15);-moz-transition-timing-function:cubic-bezier(.175,.885,.32,1.15);-ms-transition-timing-function:cubic-bezier(.175,.885,.32,1.15);-o-transition-timing-function:cubic-bezier(.175,.885,.32,1.15);transition-timing-function:cubic-bezier(.175,.885,.32,1.15)}.tooltipster-slide.tooltipster-initial{left:-40px!important}.tooltipster-slide.tooltipster-dying{-webkit-transition-property:all;-moz-transition-property:all;-o-transition-property:all;-ms-transition-property:all;transition-property:all;left:0!important;opacity:0}@keyframes tooltipster-fading{0%{opacity:0}100%{opacity:1}}.tooltipster-update-fade{animation:tooltipster-fading .4s}@keyframes tooltipster-rotating{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}100%{transform:rotate(0)}}.tooltipster-update-rotate{animation:tooltipster-rotating .6s}@keyframes tooltipster-scaling{50%{transform:scale(1.1)}100%{transform:scale(1)}}.tooltipster-update-scale{animation:tooltipster-scaling .6s}.tooltipster-sidetip .tooltipster-box{background:#565656;border:2px solid #000;border-radius:4px}.tooltipster-sidetip.tooltipster-bottom .tooltipster-box{margin-top:8px}.tooltipster-sidetip.tooltipster-left .tooltipster-box{margin-right:8px}.tooltipster-sidetip.tooltipster-right .tooltipster-box{margin-left:8px}.tooltipster-sidetip.tooltipster-top .tooltipster-box{margin-bottom:8px}.tooltipster-sidetip .tooltipster-content{color:#fff;line-height:18px;padding:6px 14px}.tooltipster-sidetip .tooltipster-arrow{overflow:hidden;position:absolute}.tooltipster-sidetip.tooltipster-bottom .tooltipster-arrow{height:10px;margin-left:-10px;top:0;width:20px}.tooltipster-sidetip.tooltipster-left .tooltipster-arrow{height:20px;margin-top:-10px;right:0;top:0;width:10px}.tooltipster-sidetip.tooltipster-right .tooltipster-arrow{height:20px;margin-top:-10px;left:0;top:0;width:10px}.tooltipster-sidetip.tooltipster-top .tooltipster-arrow{bottom:0;height:10px;margin-left:-10px;width:20px}.tooltipster-sidetip .tooltipster-arrow-background,.tooltipster-sidetip .tooltipster-arrow-border{height:0;position:absolute;width:0}.tooltipster-sidetip .tooltipster-arrow-background{border:10px solid transparent}.tooltipster-sidetip.tooltipster-bottom .tooltipster-arrow-background{border-bottom-color:#565656;left:0;top:3px}.tooltipster-sidetip.tooltipster-left .tooltipster-arrow-background{border-left-color:#565656;left:-3px;top:0}.tooltipster-sidetip.tooltipster-right .tooltipster-arrow-background{border-right-color:#565656;left:3px;top:0}.tooltipster-sidetip.tooltipster-top .tooltipster-arrow-background{border-top-color:#565656;left:0;top:-3px}.tooltipster-sidetip .tooltipster-arrow-border{border:10px solid transparent;left:0;top:0}.tooltipster-sidetip.tooltipster-bottom .tooltipster-arrow-border{border-bottom-color:#000}.tooltipster-sidetip.tooltipster-left .tooltipster-arrow-border{border-left-color:#000}.tooltipster-sidetip.tooltipster-right .tooltipster-arrow-border{border-right-color:#000}.tooltipster-sidetip.tooltipster-top .tooltipster-arrow-border{border-top-color:#000}.tooltipster-sidetip .tooltipster-arrow-uncropped{position:relative}.tooltipster-sidetip.tooltipster-bottom .tooltipster-arrow-uncropped{top:-10px}.tooltipster-sidetip.tooltipster-right .tooltipster-arrow-uncropped{left:-10px}
 /* ==================== arms:web/tooltipster/css/plugins/tooltipster/sideTip/themes/tooltipster-sideTip-shadow.min.css ==================== */
@@ -214,56 +330,61 @@ body.help-mode .attr-hint-icon:not(.qtip-pinned) {
 	margin: .5rem 0 .3rem;
 }
 
+/* ==================== arms:web/css/net-ips.css ==================== */
+/** IP-адреса **/
+span.net-ips-item,
+table.net-ips span.ip-number {
+    font-family: Consolas, monospace;
+}
+
 /* ==================== arms:web/css/state-colors.css ==================== */
 
-/* Раскраска статусов оборудования */
-span.item_status.state_required, td.item_status.state_required {background-color: cyan}
-span.item_status.state_confirmed, td.item_status.state_confirmed {background-color: #1da7ee}
-span.item_status.state_in_supply_service, td.item_status.state_in_supply_service {background-color: cyan}
-span.item_status.state_in_warehouse, td.item_status.state_in_warehouse {background-color: grey}
-span.item_status.state_operating, td.item_status.state_operating {background-color: #5cb85c}
-span.item_status.state_malfunction, td.item_status.state_malfunction {background-color: orange}
-span.item_status.state_broken, td.item_status.state_broken {background-color: red}
-span.item_status.state_decommissioned, td.item_status.state_broken {background-color: grey; color: orange}
-span.item_status.state_issued, td.item_status.state_broken {background-color: darkmagenta; color: white}
+/* РАСКРАСКА ВОЗРАСТА ИНФОРМАЦИИ ОБ ОС
 
-span.unit-status.state_required {background: linear-gradient(45deg,transparent,transparent 15px,cyan 15px)}
-span.unit-status.state_confirmed {background: linear-gradient(45deg,transparent,transparent 15px,#1da7ee 15px)}
-span.unit-status.state_in_supply_service {background: linear-gradient(45deg,transparent,transparent 15px,cyan 15px)}
-span.unit-status.state_in_warehouse {background: linear-gradient(45deg,transparent,transparent 15px,grey 15px)}
-span.unit-status.state_operating {background: linear-gradient(45deg,transparent,transparent 15px,limegreen 15px)}
-span.unit-status.state_malfunction {background: linear-gradient(45deg,transparent,transparent 15px,orange 15px)}
-span.unit-status.state_broken {background: linear-gradient(45deg,transparent,transparent 15px,red 15px)}
-span.unit-status.state_decommissioned {background: linear-gradient(45deg,transparent,transparent 15px,grey 15px); color: orange}
-span.unit-status.state_issued {background: linear-gradient(45deg,transparent,transparent 15px,darkmagenta 15px)}
-span.unit-status.state_unknown {background: linear-gradient(45deg,transparent,transparent 15px,white 15px); border-radius: 0 !important;}
+   Шкала свежести — "от синего (свежее) к красному (устарело)". Точные
+   оттенки в темах разные, и это нормально: легенда живёт в indexHint
+   атрибута Comps.name и красится этими же классами, поэтому всегда
+   показывает фактические цвета текущей темы.
 
-/* Раскраска статусов документов */
-span.state_required, span.state_paywait {background-color: yellow}
-span.state_paywait_confirmed {background-color: lightgreen}
-span.state_payed_partial {background-color: limegreen}
-span.state_paywait_full {background-color: green; color:white}
-span.state_payed {background-color: #1da7ee}
-span.state_revoked, span.state_fail {background-color: red; color: white}
+   Два канала на токенах:
+     --fresh-*        фон ячейки списка;
+     --fresh-*-strong ярлычок-уголок (unit-status).
+   Дефолты ниже — СВЕТЛАЯ тема: исторические цвета, к ним привыкли — не
+   менять до завершения обкатки тем. Тёмная тема переопределяет токены
+   глубокими оттенками палитры Yeti (themes.css). */
+:root {
+	--fresh-hour: lightskyblue;
+	--fresh-day: lightblue;
+	--fresh-week: lightgreen;
+	--fresh-month: lightgoldenrodyellow;
+	--fresh-over: lightpink;
+	--fresh-hour-strong: dodgerblue;
+	--fresh-day-strong: limegreen;
+	--fresh-week-strong: darkkhaki;
+	--fresh-month-strong: darkorange;
+	--fresh-over-strong: indianred;
+}
 
+/* в таблице */
+td.arm_hostname.hour_fresh {background-color: var(--fresh-hour)}
+td.arm_hostname.day_fresh {background-color: var(--fresh-day)}
+td.arm_hostname.week_fresh {background-color: var(--fresh-week)}
+td.arm_hostname.month_fresh {background-color: var(--fresh-month)}
+td.arm_hostname.over_month_fresh {background-color: var(--fresh-over)}
 
-/* РАСКРАСКА ВОЗРАСТА ИНФОРМАЦИИ ОБ ОС */
-td.arm_hostname.hour_fresh {background-color: lightskyblue}
-td.arm_hostname.day_fresh {background-color: lightblue}
-td.arm_hostname.week_fresh {background-color: lightgreen}
-td.arm_hostname.month_fresh {background-color: lightgoldenrodyellow}
-td.arm_hostname.over_month_fresh {background-color: lightpink}
-
-span.unit-status.hour_fresh {background: linear-gradient(45deg,transparent,transparent 15px, dodgerblue 15px)}
-span.unit-status.day_fresh {background: linear-gradient(45deg,transparent,transparent 15px, limegreen 15px)}
-span.unit-status.week_fresh {background: linear-gradient(45deg,transparent,transparent 15px, darkkhaki 15px)}
-span.unit-status.month_fresh {background: linear-gradient(45deg,transparent,transparent 15px, darkorange 15px)}
-span.unit-status.over_month_fresh {background: linear-gradient(45deg,transparent,transparent 15px, indianred 15px)}
+/* ярлычки в просмотре */
+span.unit-status.hour_fresh {background: linear-gradient(45deg,transparent,transparent 15px, var(--fresh-hour-strong) 15px)}
+span.unit-status.day_fresh {background: linear-gradient(45deg,transparent,transparent 15px, var(--fresh-day-strong) 15px)}
+span.unit-status.week_fresh {background: linear-gradient(45deg,transparent,transparent 15px, var(--fresh-week-strong) 15px)}
+span.unit-status.month_fresh {background: linear-gradient(45deg,transparent,transparent 15px, var(--fresh-month-strong) 15px)}
+span.unit-status.over_month_fresh {background: linear-gradient(45deg,transparent,transparent 15px, var(--fresh-over-strong) 15px)}
 
 
 /* СЕРВЕР */
 
-table.places-arms-container td.server {background-image: url(/web/img/diagonal-noise.png)}
+/* диагональная штриховка сервера: токен --map-hatch-image объявлен в arm-map.css,
+   тёмная тема переопределяет его в themes.css */
+table.places-arms-container td.server {background-image: var(--map-hatch-image); background-attachment: fixed}
 
 
 /* РАСКРАСКА Ответственных за сервисы */
@@ -306,6 +427,7 @@ span.marked-item {
 
 /* текст и ссылки внутри маркера контрастны его фону, а не фону контекста;
    селекторы с div.nav-header пересиливают правила темной шапки (page-header.css) */
+.object-item.marked-item a,
 .marked-item a,
 .marked-item a:hover,
 div.nav-header .marked-item a,
@@ -317,7 +439,7 @@ div.nav-header .marked-item a:hover {
    рамка и цвет текста не применяются */
 span.unit-status.marked-item {
 	background: linear-gradient(45deg, transparent, transparent 15px, var(--marker-bg) 15px);
-	color: inherit;
+	color: var(--marker-fg);
 	border: none;
 	border-radius: 0;
 }
@@ -415,12 +537,40 @@ span.contract_state_cell {white-space: nowrap; overflow: hidden; max-width: 25em
 
 /***************************
     КАРТА РАБОЧИХ МЕСТ
+
+   Раскраска — на токенах --map-*: дефолты ниже — СВЕТЛАЯ тема
+   (исторические цвета ещё с гугл-таблицы учёта, к ним привыкли — не
+   менять до завершения обкатки тем). Тёмная тема переопределяет токены
+   глубокими оттенками тех же смысловых hue (themes.css), чтобы типы
+   оборудования узнавались: принтеры серые, телефония зелёная, сеть
+   пурпурная, WiFi синий, NAS бирюзовый, шапка площадки жёлтая.
 ****************************/
+:root {
+	--map-room-hdr: yellow;       /* шапка площадки/помещения 1 уровня */
+	--map-cabinet: white;         /* ячейка номера кабинета */
+	--map-whitespace: white;      /* пустое место в кабинете */
+	--map-border: darkgray;       /* сетка таблицы АРМов */
+	--map-printer: lightgrey;     /* печатное оборудование */
+	--map-voip: #ccffcc;          /* телефония */
+	--map-net: plum;              /* сетевое (свитчи/роутеры) */
+	--map-wifi: lightskyblue;     /* WiFi */
+	--map-nas: darkturquoise;     /* NAS */
+	--map-srv: white;             /* сервер в стойке (rack-unit) */
+	/* диагональная штриховка серверов/NAS: SVG-тайл 8×8 с попиксельной
+	   диагональю толщиной ровно 1px (градиент на 45° сглаживается и даёт
+	   полосы «плавающей» толщины). Цвет в data-URI не берётся из var(),
+	   поэтому тёмная тема переопределяет весь токен (themes.css) —
+	   тёмные штрихи на светлых фонах, светлые на тёмных */
+	--map-hatch-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' %3E%3Cpath fill='black' fill-opacity='.10' d='M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM5 5h1v1h-1zM6 6h1v1h-1zM7 7h1v1h-1z'/%3E%3C/svg%3E");
+	/* штриховку применять ВМЕСТЕ с background-attachment: fixed — узор
+	   привязан к окну, а не к ячейке, поэтому соседние серверные ячейки
+	   образуют одно полотно без сдвига полос на границах */
+}
 
 /*Шапка помещения 1 уровня*/
 div.places-container-hdr-depth0
 {
-    background-color: yellow;
+    background-color: var(--map-room-hdr);
 }
 
 div.places-container-hdr-depth1
@@ -456,8 +606,8 @@ table.places-arms-container
 
 /* ячейка названия кабинета */
 table.places-arms-container td.places-arms-cabinet {
-    background-color: white;
-    border: solid 1px darkgray;
+    background-color: var(--map-cabinet);
+    border: solid 1px var(--map-border);
     border-right: none;
     text-overflow: clip;
     overflow: hidden;
@@ -468,7 +618,7 @@ table.places-arms-container td {
     text-overflow: clip;
     overflow: hidden;
     white-space: nowrap;
-    border: solid 1px darkgray;
+    border: solid 1px var(--map-border);
 }
 
 table.places-arms-container col.arms_cabinet    {width: 50px;}
@@ -505,48 +655,51 @@ table.places-arms-container tr.tech_mfu_bw_a4,
 table.places-arms-container tr.tech_mfu_bw_a3,
 table.places-arms-container tr.tech_mfu_color_a4,
 table.places-arms-container tr.tech_mfu_color_a3
-{background-color: lightgrey}
+{background-color: var(--map-printer)}
 
 
 td.arm_uphone.tech_voip_phone,
 table.places-arms-container tr.tech_voip_gw,
 table.places-arms-container tr.tech_voip_phone,
 td.rack-unit.tech_voip_gw
-{background-color: #ccffcc}
+{background-color: var(--map-voip)}
 
 table.places-arms-container tr.tech_net_switch,
 table.places-arms-container tr.tech_net_router,
 td.rack-unit.tech_net_router,
 td.rack-unit.tech_net_switch
-{background-color: plum}
+{background-color: var(--map-net)}
 
 table.places-arms-container tr.tech_wifi_ap,
 table.places-arms-container tr.tech_wifi_router,
 td.rack-unit.tech_wifi_router,
 td.rack-unit.tech_wifi_ap
-{background-color: lightskyblue}
+{background-color: var(--map-wifi)}
 
 table.places-arms-container tr.tech_nas,
 td.rack-unit.tech_nas
 {
-    background-color: DarkTurquoise;
-    background-image: url(/web/img/diagonal-noise.png)
+    background-color: var(--map-nas);
+    background-image: var(--map-hatch-image);
+    background-attachment: fixed;
 }
 
 td.rack-unit.tech_srv
 {
-    background-color: white;
-    background-image: url(/web/img/diagonal-noise.png)
+    background-color: var(--map-srv);
+    background-image: var(--map-hatch-image);
+    background-attachment: fixed;
 }
 
 table.places-arms-container td.tech_whitespace {
-    background-color: white;
+    background-color: var(--map-whitespace);
 }
 
 
 table.places-arms-container td.arm_services span.services-item {
     display: block;
 }
+
 /* ==================== arms:web/css/arm-passport.css ==================== */
 /* ПАСПОРТ */
 

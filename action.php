@@ -66,6 +66,15 @@ class action_plugin_inventory extends DokuWiki_Action_Plugin
         $info='temporary';
 
         switch ($action) {
+            // Просмотрщик draw.io получает только имя, адрес карточки и параметры подсказки.
+            case 'diagram-item':
+                require_once __DIR__.'/diagram.php';
+                $syntax = plugin_load('syntax', 'inventory');
+                header('Content-Type: application/json; charset=utf-8');
+                header('Cache-Control: no-store');
+                echo json_encode(inventoryDiagramItem($INPUT->str('data'), $syntax->inventoryClient()));
+                return;
+
             //Асинхронный парсинг синтаксических вставок
             //чтобы при рендере страницы быстрее отдавать результат из кэша, а обновлять данные в фоне
             case 'parse':

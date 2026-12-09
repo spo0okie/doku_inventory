@@ -11,14 +11,54 @@ ARMS="${1:-../arms}"
 
 [ -d "$ARMS/web" ] || { echo "ARMS не найден в '$ARMS'" >&2; exit 1; }
 
+# Переносит перечисленные простые правила верхнего уровня внутрь карточек.
+# Селекторы берём из развёрнутого CSS ARMS; значения при обновлении берутся оттуда же.
+card_rules() {
+	file=$1
+	shift
+	echo
+	echo "/* ==================== arms:$file (.ttip-card) ==================== */"
+	awk -v wanted="$*" '
+		BEGIN { count = split(wanted, names); for (i = 1; i <= count; i++) needed[names[i]] = 1 }
+		{
+			sub(/\r$/, "")
+			selector = $0
+			sub(/[[:space:]]*\{.*/, "", selector)
+			if (selector in needed && index($0, "{")) {
+				print ".ttip-card " $0
+				found[selector] = 1
+				copying = !index($0, "}")
+			} else if (copying) {
+				print
+				if (index($0, "}")) copying = 0
+			}
+		}
+		END {
+			for (selector in needed) if (!(selector in found)) {
+				print FILENAME ": не найдено правило " selector > "/dev/stderr"
+				exit 1
+			}
+		}
+	' "$ARMS/$file"
+}
+
+# Если в новой версии ARMS файл или селектор исчез, сохраняем рабочий комплект CSS.
+css_tmp=$(mktemp ./style.css.XXXXXX)
+trap 'rm -f "$css_tmp"' EXIT
 {
 	echo "/* style.css СГЕНЕРИРОВАН sync_assets.sh — руками не редактировать!"
 	echo "   Локальные правки — в style.local.css, остальное — в репозитории ARMS. */"
+	card_rules web/css/custom.css .d-flex .flex-row .flex-column .flex-wrap .gap-2 \
+		.m-0 .mb-0 .mb-1 .mb-2 .mb-3 .mb-4 .me-1 .me-2 .me-3 .me-5 .mt-2 .mt-3 .mx-1 .my-2 \
+		.p-0 .p-1 .p-2 .pb-0 .pb-3 .pe-0 .pe-1 .pe-3 .pe-4 .pe-5 .ps-3 .pt-2 .px-2 .py-2
+	card_rules web/css/arms.css span.unit-status span.mac_address
+	card_rules web/css/bootstrap.css .text-monospace
 	for f in \
 		web/tooltipster/css/tooltipster.bundle.min.css \
 		web/tooltipster/css/plugins/tooltipster/sideTip/themes/tooltipster-sideTip-shadow.min.css \
 		web/tooltipster/css/tooltip-yellow.css \
 		web/css/qtip.css \
+		web/css/net-ips.css \
 		web/css/state-colors.css \
 		web/css/markers.css \
 		web/css/tables.css \
@@ -35,7 +75,9 @@ ARMS="${1:-../arms}"
 	echo
 	echo "/* ==================== local: style.local.css ==================== */"
 	cat style.local.css
-} > style.css
+} > "$css_tmp"
+chmod 644 "$css_tmp"
+mv "$css_tmp" style.css
 
 # Суффикс .min.js — намеренно: js.php DokuWiki прогоняет плагинные скрипты
 # через свой компрессор, КРОМЕ *.min.js. Его минификатор может поломать

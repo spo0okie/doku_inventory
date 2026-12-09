@@ -155,6 +155,7 @@ class inventoryInterface
 		$api=$this->api;
 		switch ($controller) {
 			case 'comp':
+			case 'comps':
 			case 'os':
 				if (is_numeric($id)) {
 					return $this->fetchAndParse($api.'/comps/item?id='.$id,$data,$name,null,$cache);
@@ -185,6 +186,7 @@ class inventoryInterface
 				}
 
 			case 'service':
+			case 'services':
 				switch ($method) {
                     case 'support':
                         return $this->fetchAndParse($api.'/services/card-support?id='.$id,$data,null,null,$cache);
@@ -198,6 +200,7 @@ class inventoryInterface
 				}
 
 			case 'user':
+			case 'users':
 				if (is_numeric($id)) {
 					return $this->fetchAndParse($api.'/users/item?id='.$id,$data,$name,null,$cache);
 				} elseif (strpos($id,' ')===false) {
@@ -207,6 +210,7 @@ class inventoryInterface
 				}
 
 			case 'tech_model':
+			case 'tech_models':
 				if (is_numeric($id)) {
 					return $this->fetchAndParse($api.'/tech-models/item?id='.$id.'&long=1',$data,$name,null,$cache);
 				} else {
@@ -216,7 +220,9 @@ class inventoryInterface
 				}
 
             case 'tech':
-                if (is_numeric($id)) {
+            case 'techs':
+                // Только строка из цифр означает ID. Остальное ARMS ищет по инвентарному номеру, затем по hostname.
+                if (ctype_digit((string)$id)) {
                     return $this->fetchAndParse($api.'/techs/item?id='.$id,$data,$name,null,$cache);
                 } else {
                     return $this->fetchAndParse($api.'/techs/item-by-name?name='.urlencode($id),$data,$name,null,$cache);
@@ -237,4 +243,3 @@ class inventoryInterface
 		}
 	}
 }
-

@@ -283,7 +283,13 @@ function attach_qTip(el, force = false) {
 	// клик по элементу приколачивает тултип — он перестаёт закрываться по
 	// mouseout; повторный клик отпускает. Статус виден по классу qtip-pinned
 	// (цвета — web/css/qtip.css).
-	if (typeof el.attr("qtip_pin") !== "undefined") {
+	//
+	// Работает ТОЛЬКО на span.attr-hint-icon — на иконке-подсказке "?", у
+	// которой нет своего действия по клику. На любом другом элементе pin
+	// съедал бы его собственный клик (так, например, переставали работать
+	// ссылки remotecontrol:// на странице ОС), поэтому qtip_pin там просто
+	// игнорируется.
+	if (typeof el.attr("qtip_pin") !== "undefined" && el.is("span.attr-hint-icon")) {
 		let instance = el.tooltipster("instance");
 		instance.on("close", function (event) {
 			// event.stop() отменяет закрытие (см. _close в tooltipster.bundle.js)
