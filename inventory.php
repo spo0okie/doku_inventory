@@ -39,9 +39,8 @@ class inventoryInterface
         curl_setopt($ch, CURLOPT_USERPWD, $this->user . ":" . $this->pass);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         $body=@curl_exec($ch);
-        if (!curl_errno($ch)) {
-            $this->response=curl_getinfo($ch);
-        }
+        // При сетевой ошибке не оставляем HTTP-статус предыдущего объекта схемы.
+        $this->response=curl_getinfo($ch);
         return $body;
     }
     /**
@@ -61,7 +60,7 @@ class inventoryInterface
 		$prefix=$this->prefix;
 		// Check if any error occurred
 		$this->page=$page;
-		if (isset($this->response['http_code'])&&($this->response['http_code']==200)) {
+		if ($page!==false && isset($this->response['http_code'])&&($this->response['http_code']==200)) {
 			//(?!\/) - не трогаем протокол-относительные ссылки вида //host
 			$page=preg_replace('/(href|src)="\/(?!\/)/','$1="'.$origin.'/',$page);
 			if ($load_ttip) {
@@ -73,7 +72,7 @@ class inventoryInterface
 					if ($prefix!=='' && strpos($ttipUrl,$prefix)===0) {
 						$ttipUrl=substr($ttipUrl,strlen($prefix));
 					}
-					return 'qtip_ajxhrf="/lib/exe/ajax.php?call=inventory&action=ttip&data='.urlencode($ttipUrl).'"';
+						return 'qtip_ajxhrf="'.DOKU_BASE.'lib/exe/ajax.php?call=inventory&action=ttip&data='.urlencode($ttipUrl).'"';
 				},$page);
 			} else {
 				//без прокси тултипы грузим напрямую с хоста инвентори

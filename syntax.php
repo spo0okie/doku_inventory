@@ -67,6 +67,15 @@ class syntax_plugin_inventory extends DokuWiki_Syntax_Plugin
     }
 
 
+    /** Создаёт клиент ARMS с настройками текущей установки DokuWiki. */
+    public function inventoryClient()
+    {
+        return new inventoryInterface(
+            $this->getConf('inventory_url'), $this->getConf('inventory_user'),
+            $this->getConf('inventory_password'), $this->getConf('inventory_cache')
+        );
+    }
+
     /**
      * Render xhtml output or metadata
      *
@@ -108,6 +117,15 @@ class syntax_plugin_inventory extends DokuWiki_Syntax_Plugin
      */
     public function render($mode, Doku_Renderer $renderer, $data)
     {
+        // Массив приходит от Mermaid. Обычная вставка inventory передаёт строку.
+        if (is_array($data)) {
+            if ($mode === 'xhtml') {
+                require_once __DIR__.'/mermaid.php';
+                $data[1] = inventoryMermaidSource($data[1], $renderer, $this);
+            }
+            $mermaid = plugin_load('syntax', 'mermaid');
+            return $mermaid && $mermaid->render($mode, $renderer, $data);
+        }
 		if ($mode !== 'xhtml') {
 			return false;
 		}
@@ -121,12 +139,7 @@ class syntax_plugin_inventory extends DokuWiki_Syntax_Plugin
 			$tokens=$parsed[0];
 			$name=$parsed[1];
 
-			$inventory=new inventoryInterface(
-				$this->getConf('inventory_url'),
-				$this->getConf('inventory_user'),
-				$this->getConf('inventory_password'),
-				$this->getConf('inventory_cache')
-			);
+			$inventory=$this->inventoryClient();
 			$rendered=$inventory->fetchInventory($tokens,$name);
 		}
 		$rendered=trim($rendered);

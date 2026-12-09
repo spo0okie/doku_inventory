@@ -22,8 +22,24 @@ class action_plugin_inventory extends DokuWiki_Action_Plugin
     public function register(Doku_Event_Handler $controller)
     {
         $controller->register_hook('AJAX_CALL_UNKNOWN', 'BEFORE', $this, 'hook');
+        $controller->register_hook('PARSER_HANDLER_DONE', 'AFTER', $this, 'handleMermaid');
         $controller->register_hook('COMMON_WIKIPAGE_SAVE', 'AFTER', $this, 'sendInvalidate');
         $controller->register_hook('COMMON_WIKIPAGE_DELETE', 'AFTER', $this, 'sendInvalidate');
+    }
+
+    /** Передаёт inventory тело диаграммы до того, как Mermaid разберёт {{…}} как медиафайл. */
+    public function handleMermaid(Doku_Event $event)
+    {
+        foreach ($event->data->calls as &$call) {
+            if ($call[0] !== 'plugin' || $call[1][0] !== 'mermaid' || $call[1][2] !== DOKU_LEXER_UNMATCHED) {
+                continue;
+            }
+            $source = $call[1][1][1];
+            // Зафиксированный SVG принадлежит Mermaid и должен сохраниться дословно.
+            if (strpos($source, '{{inventory:') !== false && strpos(ltrim($source), '%%<svg') !== 0) {
+                $call[1][0] = 'inventory';
+            }
+        }
     }
 
     /**

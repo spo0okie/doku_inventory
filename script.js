@@ -11,4 +11,6 @@
 ;
 /* DOKUWIKI:include update_ajax.js */
 ;
+/* DOKUWIKI:include mermaid.js */
+;
 console.log("doku_inventory v3.1"); //tooltipster c LOCAL PATCH из ARMS (см. sync_assets.sh)

@@ -5,7 +5,7 @@ function update_inventory_item(el)
         return;
     }
     let data=el.attr('data-update');
-    let url='/lib/exe/ajax.php?call=inventory&action=parse&data='+data;
+    let url=DOKU_BASE+'lib/exe/ajax.php?call=inventory&action=parse&data='+data;
     jQuery.get(url, function(data) {
         el.removeClass("muted").html(data);
         //el.children("span.object-item").each(function(){update_inventory_item(jQuery(this));});
